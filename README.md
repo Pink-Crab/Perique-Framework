@@ -76,7 +76,7 @@ $factory->default_setup();
 $factory->di_rules(include __DIR__ . '/config/dependencies.php');
 
 // Pass settings for App_Config
-$factory->app_config( include __DIR__ . '/config/settings.php' )
+$factory->app_config( include __DIR__ . '/config/settings.php' );
 
 // Pass all class names which should be used during registration
 $factory->registration_classes(include __DIR__ . '/config/registration.php' );
@@ -95,7 +95,7 @@ If you wish to use a custom view path, you can can call `$app_factory->set_base_
 
 You can also define a DI rule which will allow you to set the base path directly to the `PHP_Engine` class.
 
-> Please note by doing this, it will the use `APP_Config::path('views')` or `APP_Config::url('views')` will not match the path you have set.
+> Please note by doing this, `App_Config::path('view')` and `App_Config::url('view')` will not match the path you have set.
 
 ```php
 return array(
@@ -172,12 +172,12 @@ return array(
    'url'        => array(
       'assets'         => plugins_url( $plugin_dir ) . '/custom/assets',
    ),
-   'db_table' => array(
+   'db_tables' => array(
       'subscriptions' => 'some_plugin_subscribers'
    ),
    'additional' => array(
       // Custom values go here 
-      'key' => 'value'   // Config::additional('key'); = value
+      'key' => 'value',  // Config::additional('key'); = value
       'other' => 'value' // $app_config->other = value
    ),
 );
@@ -201,7 +201,7 @@ Modules are easily added to the App_Factory by calling `$factory->module(Some_Mo
 
 > The `Loader::class` loader has been deprecated and replaced with the new `Hook_Loader::class`
 
-Included with Perique is a single piece of Registration_Middleware. The `Hookable` interface and `Hookable_Middleware` pair make it easy to register any hooks, shortcodes, post types, taxonomies, admin pages, and rest endpoints. Any class which needs to be processed, implements the `Hookable` interface and creates the ```function register(Hook_Hook_Loader $loader): void {...}
+Included with Perique is a single piece of Registration_Middleware. The `Hookable` interface and `Hookable_Middleware` pair make it easy to register any hooks, shortcodes, post types, taxonomies, admin pages, and rest endpoints. Any class which needs to be processed, implements the `Hookable` interface and creates the ```function register(Hook_Loader $loader): void {...}
 
 ```php
 class Some_Controller implements Hookable {
@@ -313,7 +313,7 @@ $args = ['post_type' => App::config('post_types', 'my_cpt')];
 $version = App::config('version');
 ```
 
-> For more details on App_Config and its various use cases, [please checkout the full docs](https://app.gitbook.com/@glynn-quelch/s/pinkcrab/application/app_config).
+> For more details on App_Config and its various use cases, [please checkout the full docs](https://perique.info/core/App/app_config).
 
 ### App::view(): View
 
@@ -339,7 +339,7 @@ $view->render('path/to/file',['var' => 'foo']);
 
 ## Hooks ##
 
-We have a number of hooks you can use to extend or modify how the app works. All of our internal hooks have pinkcrab/pf/app/ prefix, but we have a class of constants you can use `PinkCrab\Perique\Application\Hooks:: APP_INIT_*`
+We have a number of hooks you can use to extend or modify how the app works. All of our internal hooks have the `PinkCrab/App/` prefix, but we have a class of constants you can use `PinkCrab\Perique\Application\Hooks::APP_INIT_*`
 
 * `Hooks::APP_INIT_PRE_BOOT`
 * `Hooks::APP_INIT_PRE_REGISTRATION`
